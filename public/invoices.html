@@ -1,0 +1,210 @@
+<!-- Upload Invoice Page and generate a json object from the invoice -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SnapStock AI - Invoice Generator</title>
+    <!-- Include Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Include other dependencies -->
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore-compat.js"></script>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-8">
+                <a href="/" class="flex items-center">
+                    <h1 class="text-2xl font-bold text-indigo-600">SnapStock AI</h1>
+                </a>
+                <a href="/" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-arrow-left"></i> Back to Home
+                </a>
+            </div>
+            <button class="bg-indigo-600 text-white px-4 py-2 rounded-md hover:bg-indigo-700">Login</button>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="bg-white rounded-lg shadow">
+            <!-- Progress Bar -->
+            <div class="w-full h-2 bg-gray-200 rounded-t-lg overflow-hidden">
+                <div id="progressBar" class="w-0 h-full bg-indigo-600 transition-all duration-500"></div>
+            </div>
+
+            <div class="p-6">
+                <h2 class="text-2xl font-semibold mb-6">Generate Invoice Details</h2>
+
+                <!-- Image Upload Section -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                    <div>
+                        <div class="mb-6">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Upload Invoice Image</label>
+                            <div class="flex items-center space-x-4">
+                                <div class="flex-1">
+                                    <input type="file" id="uploadInvoice" accept="image/*" class="hidden">
+                                    <label for="uploadInvoice" class="cursor-pointer flex items-center justify-center w-full px-4 py-2 border-2 border-dashed border-gray-300 rounded-md hover:border-indigo-500">
+                                        <i class="fas fa-cloud-upload-alt text-gray-400 mr-2"></i>
+                                        <span class="text-gray-600">Choose file or drag & drop</span>
+                                    </label>
+                                </div>
+                                <span class="text-gray-500">OR</span>
+                                <div class="flex-1">
+                                    <input type="text" id="invoiceUrl" placeholder="Enter Invoice URL" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-6">
+                            <div id="imagePreviewContainer" class="hidden">
+                                <img id="invoiceImagePreview" src="" alt="Invoice Preview" class="w-full h-64 object-contain border rounded-lg">
+                            </div>
+                        </div>
+
+                        <button id="generateButton" class="w-full bg-indigo-600 text-white px-6 py-3 rounded-md hover:bg-indigo-700 flex items-center justify-center">
+                            <i class="fas fa-magic mr-2"></i>
+                            Generate Details
+                        </button>
+                    </div>
+
+                    <!-- Invoice Details Form -->
+                    <div class="space-y-6">
+                        <!-- Basic Invoice Information -->
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Invoice Number</label>
+                                <input type="text" id="invoiceNumber" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Invoice Date</label>
+                                <input type="date" id="invoiceDate" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            </div>
+                        </div>
+
+                        <!-- Amount and Status -->
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Amount</label>
+                                <input type="number" id="invoiceAmount" step="0.01" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Status</label>
+                                <select id="invoiceStatus" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                    <option value="pending">Pending</option>
+                                    <option value="paid">Paid</option>
+                                    <option value="overdue">Overdue</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Financial Details -->
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Tax Amount</label>
+                                <input type="number" id="invoiceTax" step="0.01" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Discount</label>
+                                <input type="number" id="invoiceDiscount" step="0.01" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            </div>
+                        </div>
+
+                        <!-- Payment Details -->
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Payment Method</label>
+                                <select id="paymentMethod" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                    <option value="card">Credit Card</option>
+                                    <option value="bank">Bank Transfer</option>
+                                    <option value="cash">Cash</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Payment Status</label>
+                                <select id="paymentStatus" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                    <option value="pending">Pending</option>
+                                    <option value="completed">Completed</option>
+                                    <option value="failed">Failed</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Customer Details -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Customer Details</label>
+                            <textarea id="customerDetails" rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                        </div>
+
+                        <!-- Seller Details -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Seller Details</label>
+                            <textarea id="sellerDetails" rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                        </div>
+
+                        <!-- Shipping Details -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Shipping Details</label>
+                            <textarea id="shippingDetails" rows="2" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                        </div>
+
+                        <!-- Billing Details -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Billing Details</label>
+                            <textarea id="billingDetails" rows="2" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                        </div>
+
+                        <!-- Notes -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Notes</label>
+                            <textarea id="invoiceNotes" rows="2" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex justify-end space-x-4 pt-6 border-t">
+                    <button onclick="deleteInvoice()" class="px-4 py-2 border border-red-500 text-red-500 rounded-md hover:bg-red-50">
+                        <i class="fas fa-trash-alt mr-2"></i>Delete
+                    </button>
+                    <button onclick="viewInvoice()" class="px-4 py-2 border border-gray-300 text-gray-700 rounded-md hover:bg-gray-50">
+                        <i class="fas fa-eye mr-2"></i>View
+                    </button>
+                    <button onclick="saveInvoice()" class="px-6 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700">
+                        <i class="fas fa-save mr-2"></i>Save
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Add Invoice Modal -->
+    <div id="addInvoiceModal" class="hidden fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full">
+        <div class="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
+            <div class="mt-3 text-center">
+                <h3 class="text-lg leading-6 font-medium text-gray-900">Add New Invoice</h3>
+                <div class="mt-2 px-7 py-3">
+                    <p class="text-sm text-gray-500">
+                        This will clear the current form. Do you want to proceed?
+                    </p>
+                </div>
+                <div class="items-center px-4 py-3">
+                    <button id="closeModal" class="px-4 py-2 bg-gray-100 text-gray-700 rounded-md mr-2">Cancel</button>
+                    <button onclick="clearForm()" class="px-4 py-2 bg-indigo-600 text-white rounded-md">Proceed</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- API config (load before scripts that need keys) -->
+    <script src="api-config.js"></script>
+    <script src="config.js"></script>
+    <!-- Scripts -->
+    <script src="ocr.js"></script>
+    <script src="firebase.js"></script>
+</body>
+</html>

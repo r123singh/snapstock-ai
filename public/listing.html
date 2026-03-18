@@ -1,0 +1,345 @@
+<!-- Ecommerce like listing page displaying the details of the product just like in Amazon or Flipkart  -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SnapStock AI - Product Details</title>
+    <!-- Include Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+</head>
+
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex items-center justify-between">
+                <!-- Logo and Back Button -->
+                <div class="flex items-center space-x-8">
+                    <a href="/" class="flex items-center">
+                        <h1 class="text-2xl font-bold text-indigo-600">SnapStock AI</h1>
+                    </a>
+                    <a href="/" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-arrow-left"></i> Back to Home
+                    </a>
+                </div>
+
+                <!-- Search Bar and Category Filter -->
+                <div class="flex-1 max-w-2xl mx-8">
+                    <div class="flex items-center">
+                        <div class="relative flex-1">
+                            <select
+                                class="absolute left-0 top-0 bottom-0 w-24 px-2 border-r border-gray-300 bg-gray-50 text-gray-600 rounded-l-md">
+                                <option>All</option>
+                                <option>Electronics</option>
+                                <option>Clothing</option>
+                                <option>Books</option>
+                            </select>
+                            <input type="text" placeholder="Search products..."
+                                class="w-full pl-28 pr-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                        <button class="ml-2 px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- User Actions -->
+                <div class="flex items-center space-x-6">
+                    <div class="relative">
+                        <button class="flex items-center text-gray-700 hover:text-indigo-600">
+                            <i class="fas fa-shopping-cart text-2xl"></i>
+                            <span
+                                class="absolute -top-2 -right-2 bg-indigo-600 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs">1</span>
+                        </button>
+                    </div>
+                    <button class="flex items-center text-gray-700 hover:text-indigo-600">
+                        <i class="fas fa-user-circle text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Product Details Section -->
+        <div class="bg-white rounded-lg shadow-lg p-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Product Image -->
+                <div class="flex justify-center items-start">
+                    <div class="w-full max-w-md">
+                        <img id="productImage" src="" alt="Product" class="w-full h-auto object-contain rounded-lg">
+                        <div class="mt-4 grid grid-cols-5 gap-2">
+                            <img src="https://m.media-amazon.com/images/I/41Wg9htI6QL._AC_US40_.jpg" alt="Thumbnail"
+                                class="w-full h-20 object-cover rounded cursor-pointer border-2 border-indigo-600">
+                            <img src="https://m.media-amazon.com/images/I/41dUV+dy-dL._AC_US40_.jpg" alt="Thumbnail"
+                                class="w-full h-20 object-cover rounded cursor-pointer hover:border-2 hover:border-indigo-600">
+                            <img src="https://m.media-amazon.com/images/I/51G7nW7MelL._AC_US40_.jpg" alt="Thumbnail"
+                                class="w-full h-20 object-cover rounded cursor-pointer hover:border-2 hover:border-indigo-600">
+                            <img src="https://m.media-amazon.com/images/I/519zJ298SrL._AC_US40_.jpg" alt="Thumbnail"
+                                class="w-full h-20 object-cover rounded cursor-pointer hover:border-2 hover:border-indigo-600">
+                            <img src="https://m.media-amazon.com/images/I/41ovA9t1ckL._AC_US40_.jpg" alt="Thumbnail"
+                                class="w-full h-20 object-cover rounded cursor-pointer hover:border-2 hover:border-indigo-600">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Details -->
+                <div class="space-y-6">
+                    <h1 id="title" class="text-3xl font-bold text-gray-900"></h1>
+
+                    <div class="flex items-center space-x-4">
+                        <div class="flex items-center">
+                            <div id="rating" class="flex text-yellow-400"></div>
+                            <span id="reviewCount" class="ml-2 text-gray-600"></span>
+                        </div>
+                        <span class="text-gray-300">|</span>
+                        <span id="brand" class="text-indigo-600 hover:text-indigo-800"></span>
+                    </div>
+
+                    <div class="border-t border-b py-4">
+                        <div class="flex items-baseline">
+                            <span class="text-3xl font-bold text-gray-900" id="price"></span>
+                            <span class="ml-2 text-gray-500 line-through" id="originalPrice"></span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="text-lg font-medium text-gray-900">Description</h3>
+                        <p id="description" class="mt-2 text-gray-600"></p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-900">Specifications</h3>
+                            <dl class="mt-2 space-y-2">
+                                <div class="flex justify-between">
+                                    <dt class="text-gray-600">Color:</dt>
+                                    <dd id="color" class="font-medium text-gray-900"></dd>
+                                </div>
+                                <div class="flex justify-between">
+                                    <dt class="text-gray-600">Size:</dt>
+                                    <dd id="size" class="font-medium text-gray-900"></dd>
+                                </div>
+                                <div class="flex justify-between">
+                                    <dt class="text-gray-600">Dimensions:</dt>
+                                    <dd id="dimensions" class="font-medium text-gray-900"></dd>
+                                </div>
+                            </dl>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-900">Features</h3>
+                            <ul id="features" class="mt-2 list-disc list-inside text-gray-600"></ul>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex space-x-4">
+                        <button class="flex-1 bg-indigo-600 text-white px-6 py-3 rounded-md hover:bg-indigo-700">
+                            <i class="fas fa-shopping-cart mr-2"></i>Add to Cart
+                        </button>
+                        <button class="flex-1 bg-green-600 text-white px-6 py-3 rounded-md hover:bg-green-700">
+                            <i class="fas fa-bolt mr-2"></i>Buy Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Related Products Section -->
+        <div class="mt-12">
+            <h2 class="text-2xl font-bold text-gray-900 mb-6">Related Products</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6" id="relatedProducts">
+                <!-- Related product cards will be inserted here -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="grid grid-cols-2 gap-8">
+                <div>
+                    <p class="text-gray-500">© 2025 SnapStock AI. All rights reserved.</p>
+                </div>
+                <div class="flex justify-end space-x-6">
+                    <a href="#" class="text-gray-500 hover:text-gray-700">Privacy Policy</a>
+                    <a href="#" class="text-gray-500 hover:text-gray-700">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // retrive the product details from the local storage
+        const productDetails = JSON.parse(localStorage.getItem('productDetails'));
+        // Sample product data
+        let sampleProduct = {
+            title: "Gotrax 20 Folding Electric Bike",
+            description: "Electric bike with 40 mile range and 500W motor. Perfect for commuting and outdoor adventures. Features include foldable design, LCD display, and 5 pedal-assist levels.",
+            price: "$599.99",
+            originalPrice: "$799.99",
+            brand: "Gotrax",
+            color: "Black",
+            size: "20 inch",
+            category: "Electric Bikes",
+            dimensions: "67 x 23 x 43 inches",
+            features: [
+                "Foldable design for easy storage",
+                "500W powerful motor",
+                "40 mile range on single charge",
+                "LCD display with speedometer",
+                "5 pedal-assist levels"
+            ],
+            rating: 4.3,
+            reviewCount: "387 reviews",
+            image: "https://m.media-amazon.com/images/I/71RksLDb0FL.__AC_SX300_SY300_QL70_FMwebp_.jpg"
+        };
+
+        let relatedProductUrls = [
+            "https://m.media-amazon.com/images/I/71aiG+2G7hL._AC_UY218_.jpg",
+            "https://m.media-amazon.com/images/I/81FMfRDkKDL._AC_UY218_.jpg",
+            "https://m.media-amazon.com/images/I/81KVc9YttVL._AC_UY218_.jpg",
+            "https://m.media-amazon.com/images/I/71TKfe9JlkS._AC_UY218_.jpg",
+            "https://m.media-amazon.com/images/I/81ICbTlMA5L._AC_UY218_.jpg"
+        ];
+
+        let relatedProductTitles = [
+            "VoltEdge SwiftFold E-Bike",
+            "EcoRide Stride 500",
+            "NeoCruze Trekker X",
+            "AmpGlide UrbanFlow",
+            "ThunderVolt Rover"
+        ];
+
+        // Related products data
+        const relatedProducts = Array(5).fill(null).map((_, index) => ({
+            ...sampleProduct,
+            title: relatedProductTitles[index],
+            price: `$${Math.floor(Math.random() * 500 + 300)}.99`,
+            image: relatedProductUrls[index]
+        }));
+
+        // Check if product details are available
+        function updateSampleProduct() {
+            if (!productDetails) {
+                console.error('No Actual product details found');
+                return;
+            } else {
+                console.log('Product details found');
+                // update the sample product with the actual product details
+                if (productDetails.title) {
+                    sampleProduct.title = productDetails.title;
+                }
+                if (productDetails.description) {
+                    sampleProduct.description = productDetails.description;
+                }
+                if (productDetails.price) {
+                    sampleProduct.price = productDetails.price;
+                }
+                if (productDetails.originalPrice) {
+                    sampleProduct.originalPrice = productDetails.originalPrice;
+                }
+                if (productDetails.brand) {
+                    sampleProduct.brand = productDetails.brand;
+                }
+                if (productDetails.color) {
+                    sampleProduct.color = productDetails.color;
+                }
+                if (productDetails.size) {
+                    sampleProduct.size = productDetails.size;
+                }
+                if (productDetails.features) {
+                    sampleProduct.features = productDetails.features;
+                }
+                if (productDetails.rating) {
+                    sampleProduct.rating = productDetails.rating;
+                }
+                if (productDetails.reviewCount) {
+                    sampleProduct.reviewCount = productDetails.reviewCount;
+                }
+                if (productDetails.image) {
+                    sampleProduct.image = productDetails.image;
+                } else {
+                    sampleProduct.image = localStorage.getItem('productImage');
+                }
+            }
+        }
+
+        // Function to populate product details
+        function populateProductDetails() {
+            // update the sample product with the actual product details
+            updateSampleProduct();
+            // Set main product image
+            document.getElementById('productImage').src = sampleProduct.image;
+
+            // Set product details
+            document.getElementById('title').textContent = sampleProduct.title;
+            document.getElementById('brand').textContent = sampleProduct.brand;
+            document.getElementById('description').textContent = sampleProduct.description;
+            document.getElementById('price').textContent = sampleProduct.price;
+            document.getElementById('originalPrice').textContent = sampleProduct.originalPrice;
+            document.getElementById('color').textContent = sampleProduct.color;
+            document.getElementById('size').textContent = sampleProduct.size;
+            document.getElementById('dimensions').textContent = sampleProduct.dimensions;
+
+            // Set rating stars
+            const ratingDiv = document.getElementById('rating');
+            const fullStars = Math.floor(sampleProduct.rating);
+            const hasHalfStar = sampleProduct.rating % 1 >= 0.5;
+
+            for (let i = 0; i < 5; i++) {
+                const star = document.createElement('i');
+                if (i < fullStars) {
+                    star.className = 'fas fa-star';
+                } else if (i === fullStars && hasHalfStar) {
+                    star.className = 'fas fa-star-half-alt';
+                } else {
+                    star.className = 'far fa-star';
+                }
+                ratingDiv.appendChild(star);
+            }
+
+            document.getElementById('reviewCount').textContent = sampleProduct.reviewCount;
+
+            // Set features
+            const featuresList = document.getElementById('features');
+            featuresList.innerHTML = sampleProduct.features
+                .map(feature => `<li>${feature}</li>`)
+                .join('');
+
+            // Populate related products
+            const relatedProductsContainer = document.getElementById('relatedProducts');
+            relatedProductsContainer.innerHTML = relatedProducts
+                .map(product => `
+                    <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+                        <img src="${product.image}" alt="${product.title}" class="w-full h-48 object-cover">
+                        <div class="p-4">
+                            <h3 class="text-lg font-medium text-gray-900 truncate">${product.title}</h3>
+                            <div class="mt-2 flex items-center">
+                                <div class="text-yellow-400">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                                <span class="ml-2 text-sm text-gray-600">(${product.reviewCount})</span>
+                            </div>
+                            <p class="mt-2 text-lg font-bold text-gray-900">${product.price}</p>
+                        </div>
+                    </div>
+                `)
+                .join('');
+        }
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', populateProductDetails);
+    </script>
+</body>
+
+</html>

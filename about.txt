@@ -1,0 +1,168 @@
+1. "SnapStock AI" – A tool that lets businesses and e-commerce sellers analyze product images and automatically generate a structured product database in Firebase?
+
+2. How It Works:
+    - Upload Product Images – Users can upload single or bulk product images.
+    - AI Image Analysis – The system extracts key details like product type, color, brand, text (OCR), and possible price range.
+    - Category & Tagging – The AI assigns relevant categories and tags for better organization.
+    - Database Generation – All extracted details are stored in Firebase (Firestore/Realtime Database) for easy access.
+    - Search & Management – Users can search, update, and manage product details via a sleek web UI
+
+3. Homepage (index.html) -
+    - Header Section
+        - It should have a logo "SnapStock AI" on the left side of the header.
+        - It should have a button "Login" on the right side of the header.
+    - Dashboard Section
+        - It should have 4 charts displayed grid wise manner. Following are the details for the charts:
+        📊 1. Product Category Distribution
+            - Type: Pie Chart
+            - Purpose: Shows the percentage of products in each category (e.g., Electronics, Clothing, Furniture).
+            - Data Source: use a random data generator to generate the data for the chart.
+
+        📈 2. Product Upload Trend Over Time
+            - Type: Line Chart
+            - Purpose: Displays the number of products uploaded over time (daily/weekly/monthly).
+            - Data Source: use a random data generator to generate the data for the chart.
+
+        🔍 3. Top 5 Most Common Tags
+            - Type: Bar Chart
+            - Purpose: Highlights the most frequently assigned product tags.
+            - Data Source: use a random data generator to generate the data for the chart.
+
+        💲 4. Price Range Distribution
+            - Type: Histogram or Bar Chart
+            - Purpose: Groups products into price ranges (e.g., $0-$50, $50-$100, $100-$500) to analyze pricing trends.
+            - Data Source: use a random data generator to generate the data for the chart.
+
+    - Products section
+        - It should have a table to display 4 products at a time with the following columns:
+            - title
+            - price
+            - category
+            - tags
+            - view product link
+        - It should have a link to view all products.
+        - Data source: use a random data generator to generate the data for the table.
+    - Invoices section
+        - It should have a table to display 4 invoices at a time with the following columns:
+            - invoice number
+            - invoice date
+            - invoice amount
+            - invoice status
+            - view invoice link
+        - It should have a link to view all invoices.
+        - Data source: use a random data generator to generate the data for the table.
+    - Chatbot section
+        - It should on the right side bottom of the page and should be fixed as an icon
+        - Clicking on icon should open an iframe of chatbot.html page.
+        - Chatbot interface should be like a chatbot interface.
+        - It should have a text input field and a send button.
+        - It should also pre-loaded clickable buttons for sample queries like "What is the most popular product?", "What is the most expensive product?", "What is the most popular category?", "What is the most popular tag?" etc.
+
+    - Quick Links section
+        - It should have 1 clickable card "SnapProduct" linked to generate.html page
+        - It should have 1 clickable card "SnapInvoice" linked to invoices.html page
+    - Footer section
+        - It should have a footer with the following information:
+            - Copyright 2025 SnapStock AI. All rights reserved.
+            - Privacy Policy
+            - Terms of Service
+
+2. Generate product details page (generate.html) -
+    - It should have a header with the following information:
+        - It should have a logo "SnapStock AI" on the left side of the header. Clicking on the logo should take user to homepage.
+        - It should have a button "Login" on the right side of the header.
+        - It should have icon link to go back to homepage.
+    - It should have be a page to generate product details with the following fields-
+        - Input field to upload Product Image directly or via URL
+        - Display product image uploaded just below input field
+        - Results section to display the generated product details with the following editable fields along with labels for user to make changes-
+            - title
+            - price
+            - category
+            - tags
+            - brand
+            - color
+            - size
+            - description
+            - features
+            - specifications
+            - reviews
+            - rating
+    - Uploading image or adding image URL should trigger the AI to analyze the image and generate the product details.
+    - Results section should be updated with the generated product details.
+    - User should be able to edit the generated product details and save them.
+    - User should be able to add new product details by clicking on the "Add Product" button.
+    - User should be able to delete the product details by clicking on the "Delete Product" button.
+    - User should be able to view the product details by clicking on the "View Product" button.
+    - On loading page should show a random product image and random product details initially.
+    - On clicking on the "Add Product" button, it should open a modal to add new product details.
+    - A progress bar indicator should be shown while the AI is analyzing the image and generating the product details.
+    - On clicking on the "Save" button, the product details should be saved in the database.
+
+3. Generate invoice details page (invoices.html)    -
+    - It should have a header with the following information:
+        - It should have a logo "SnapStock AI" on the left side of the header. Clicking on the logo should take user to homepage.
+        - It should have a button "Login" on the right side of the header.
+        - It should have icon link to go back to homepage.
+    - It should have a form to generate invoice details with the following input fields-
+        - Input field to upload Invoice Image directly or via URL
+        - Display invoice image uploaded just below input field
+        - Results section to display the generated invoice details with the following editable fields along with labels for user to make changes-
+            - invoice number
+            - invoice date
+            - invoice amount
+            - invoice status
+            - invoice items
+            - invoice total
+            - invoice tax
+            - invoice discount
+            - invoice total
+            - invoice payment method
+            - invoice payment status
+            - invoice customer details
+            - invoice seller details
+            - invoice shipping details
+            - invoice billing details
+            - invoice notes
+            - invoice total
+            - invoice payment status
+    - Uploading image or adding image URL should trigger the AI to analyze the image and generate the invoice details.
+    - Results section should be updated with the generated invoice details.
+    - User should be able to edit the generated invoice details and save them.
+    - User should be able to add new invoice details by clicking on the "Add Invoice" button.
+    - User should be able to delete the invoice details by clicking on the "Delete Invoice" button.
+    - User should be able to view the invoice details by clicking on the "View Invoice" button.
+    - On loading page should show a random invoice image and random invoice details initially.
+
+5. Listing page (listing.html) - Listing page simulating a product listing page on amazon.com
+    - It should have a header with the following information:
+        - It should have a logo "SnapStock AI" on the left side of the header. Clicking on the logo should take user to homepage.
+        - It should have icon link to go back to homepage.
+        - It should have search bar to search for more products.
+        - It should have a dropdown to select the category of the product to filter the products.
+        - It should have a dummy card icon to add new product with 1 as default value.
+        - It should have a logged in user icon on the right side of the header.
+
+    - It should have main section to display a product and its details with the following details-
+        - Product Image on left side and product details on right side.
+        - Product details should have the following details in properly aligned manner-
+            - Product Title
+            - Product Brand
+            - Product Price
+            - Product Description
+            - Product Rating
+            - Product Reviews
+            - Product Specifications (dimensions, weight, color, size, etc.)
+            - Product Features
+        - A dummy Add to Cart and Buy Now button should be present just below the product details.
+
+    - A slider section should have a related products section to display 5 clickable dummy cards of related products with the few details-
+        - Product Image
+        - Product Title
+        - Product Price
+        - Product Rating
+    
+    - A footer section should have the following information-
+        - Copyright 2025 SnapStock AI. All rights reserved.
+        - Privacy Policy
+        - Terms of Service

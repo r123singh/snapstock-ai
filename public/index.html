@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>SnapStock AI - Dashboard</title>
+        <!-- Include Chart.js for data visualization -->
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <!-- Include Tailwind CSS for styling -->
+        <script src="https://cdn.tailwindcss.com"></script>
+        <style>
+            .chat-window {
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                width: 350px;
+                background: white;
+                border-radius: 10px;
+                box-shadow: 0 0 10px rgba(0,0,0,0.1);
+                display: none;
+            }
+            .chat-toggle {
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                width: 60px;
+                height: 60px;
+                border-radius: 30px;
+                background: #4F46E5;
+                color: white;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            }
+            .chart-container {
+                height: 300px;
+            }
+        </style>
+    </head>
+    <body class="bg-gray-50">
+        <!-- Header -->
+        <header class="bg-white shadow-sm">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+                <div class="flex items-center">
+                    <h1 class="text-2xl font-bold text-indigo-600">SnapStock AI</h1>
+                </div>
+                <button class="bg-indigo-600 text-white px-4 py-2 rounded-md hover:bg-indigo-700">Login</button>
+            </div>
+        </header>
+
+        <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <!-- Dashboard Charts -->
+            <div class="grid grid-cols-2 gap-6 mb-8">
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <h3 class="text-lg font-medium mb-4">Product Category Distribution</h3>
+                    <div class="chart-container">
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <h3 class="text-lg font-medium mb-4">Product Upload Trend</h3>
+                    <div class="chart-container">
+                        <canvas id="trendChart"></canvas>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <h3 class="text-lg font-medium mb-4">Top 5 Tags</h3>
+                    <div class="chart-container">
+                        <canvas id="tagsChart"></canvas>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <h3 class="text-lg font-medium mb-4">Price Range Distribution</h3>
+                    <div class="chart-container">
+                        <canvas id="priceChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products Section -->
+            <div class="bg-white rounded-lg shadow mb-8">
+                <div class="p-6 border-b border-gray-200">
+                    <div class="flex justify-between items-center">
+                        <h2 class="text-xl font-semibold">Recent Products</h2>
+                        <a href="/products" class="text-indigo-600 hover:text-indigo-800">View all products →</a>
+                    </div>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Title</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Price</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Category</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tags</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200" id="productsTableBody">
+                            <!-- Products will be dynamically inserted here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Invoices Section -->
+            <div class="bg-white rounded-lg shadow mb-8">
+                <div class="p-6 border-b border-gray-200">
+                    <div class="flex justify-between items-center">
+                        <h2 class="text-xl font-semibold">Recent Invoices</h2>
+                        <a href="/invoices" class="text-indigo-600 hover:text-indigo-800">View all invoices →</a>
+                    </div>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Invoice #</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Amount</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200" id="invoicesTableBody">
+                            <!-- Invoices will be dynamically inserted here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Quick Links Section -->
+            <div class="grid grid-cols-2 gap-6 mb-8">
+                <a href="/generate.html" class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition-shadow">
+                    <h3 class="text-xl font-semibold text-indigo-600 mb-2">SnapProduct</h3>
+                    <p class="text-gray-600">Generate product details from images instantly</p>
+                </a>
+                <a href="/invoices.html" class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition-shadow">
+                    <h3 class="text-xl font-semibold text-indigo-600 mb-2">SnapInvoice</h3>
+                    <p class="text-gray-600">Process and manage invoices efficiently</p>
+                </a>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-white border-t border-gray-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                <div class="grid grid-cols-2 gap-8">
+                    <div>
+                        <p class="text-gray-500">© 2025 SnapStock AI. All rights reserved.</p>
+                    </div>
+                    <div class="flex justify-end space-x-6">
+                        <a href="#" class="text-gray-500 hover:text-gray-700">Privacy Policy</a>
+                        <a href="#" class="text-gray-500 hover:text-gray-700">Terms of Service</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Chat Widget -->
+        <div class="chat-toggle" onclick="toggleChat()">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+            </svg>
+        </div>
+
+        <div class="chat-window" id="chatWindow">
+            <div class="p-4 border-b border-gray-200">
+                <h2 class="text-lg font-semibold">Chat with AI</h2>
+            </div>
+            <div class="p-4 h-96 overflow-y-auto" id="chatMessages">
+                <div class="mb-4">
+                    <p class="bg-gray-100 p-3 rounded-lg inline-block">Hello! How can I help you find the perfect product?</p>
+                </div>
+                <!-- Sample queries -->
+                <div class="flex flex-wrap gap-2 mb-4">
+                    <button onclick="sendQuery(this.textContent)" class="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full text-sm">Most popular product?</button>
+                    <button onclick="sendQuery(this.textContent)" class="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full text-sm">Most expensive product?</button>
+                    <button onclick="sendQuery(this.textContent)" class="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full text-sm">Popular categories?</button>
+                </div>
+            </div>
+            <div class="p-4 border-t border-gray-200">
+                <div class="flex space-x-2">
+                    <input type="text" id="userInput" placeholder="Type your message..." class="flex-1 px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <button onclick="sendMessage()" class="bg-indigo-600 text-white px-4 py-2 rounded-md hover:bg-indigo-700">Send</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Firebase SDK -->
+        <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore-compat.js"></script>
+        <!-- API config (load before scripts that need keys) -->
+        <script src="api-config.js"></script>
+        <script src="config.js"></script>
+        <!-- Chat completions script -->
+        <script src="chatmanager.js"></script>
+        <!-- Dashboard Charts script -->
+        <script src="dashboard.js"></script>
+        <!-- Firebase script -->
+        <script src="firebase.js"></script>
+       
+        <script>
+            function toggleChat() {
+                const chatWindow = document.getElementById('chatWindow');
+                chatWindow.style.display = chatWindow.style.display === 'none' ? 'block' : 'none';
+            }
+
+            function sendMessage() {
+                const input = document.getElementById('userInput');
+                const message = input.value.trim();
+                if (message) {
+                    sendQuery(message);
+                    input.value = '';
+                }
+            }
+
+            function sendQuery(query) {
+                const chatMessages = document.getElementById('chatMessages');
+                const userMessage = document.createElement('div');
+                userMessage.className = 'mb-4 text-right';
+                userMessage.innerHTML = `<p class="bg-indigo-600 text-white p-3 rounded-lg inline-block">${query}</p>`;
+                chatMessages.appendChild(userMessage);
+                // TODO: Implement AI response logic
+                processQuery(query);
+            }
+        </script>
+    </body>
+</html>
+
